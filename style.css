@@ -1,0 +1,58 @@
+@import url('https://googleapis.com');
+
+body {
+  margin: 0; padding: 0; background: #000; overflow: hidden;
+  font-family: 'Orbitron', sans-serif; height: 100vh;
+  display: flex; justify-content: center; align-items: center;
+}
+
+#canvas { position: absolute; top: 0; left: 0; z-index: 1; }
+.container { position: relative; z-index: 2; text-align: center; }
+
+/* Efeitos de Texto */
+.glitch {
+  font-size: clamp(3rem, 10vw, 6rem); color: white; position: relative;
+  text-shadow: 0.05em 0 0 #00fffc, -0.03em -0.04em 0 #fc00ff;
+  animation: glitch-anim 700ms infinite; margin-bottom: 2rem;
+}
+
+.glitch-mini { color: #0f0; font-size: 1.5rem; animation: glitch-anim 400ms infinite; }
+
+.final-msg {
+  font-size: 4rem; color: #fff; text-shadow: 0 0 20px #ff003c;
+  animation: pulse 1s infinite alternate;
+}
+
+/* Botões */
+.epic-btn, .reset-btn {
+  padding: 18px 45px; font-size: 1.2rem; font-family: 'Orbitron';
+  color: #fff; background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px); border: 1px solid rgba(0, 255, 252, 0.3);
+  cursor: pointer; transition: 0.4s; letter-spacing: 4px; outline: none;
+}
+
+.epic-btn:hover { background: rgba(0, 255, 252, 0.2); border-color: #00fffc; box-shadow: 0 0 40px rgba(0, 255, 252, 0.5); }
+.reset-btn { margin-top: 20px; border-color: #f0f; font-size: 0.9rem; }
+.reset-btn:hover { box-shadow: 0 0 30px #f0f; background: rgba(255, 0, 255, 0.1); }
+
+/* Matrix */
+#countdown { font-size: 8rem; color: #0f0; font-family: 'Source Code Pro'; text-shadow: 0 0 20px #0f0; }
+.status-text { color: #0f0; font-family: 'Source Code Pro'; letter-spacing: 2px; }
+
+/* Animações */
+@keyframes glitch-anim {
+  0% { transform: translate(2px, 1px); }
+  50% { transform: translate(-2px, -1px); }
+  100% { transform: translate(2px, 1px); }
+}
+
+@keyframes pulse { from { transform: scale(1); } to { transform: scale(1.05); } }
+
+.shake { animation: shake-anim 0.1s infinite; }
+@keyframes shake-anim {
+  0% { transform: translate(3px, 3px); }
+  50% { transform: translate(-3px, -3px); }
+  100% { transform: translate(3px, 3px); }
+}
+
+.fade-out { opacity: 0; transform: scale(1.5); transition: 0.8s; }

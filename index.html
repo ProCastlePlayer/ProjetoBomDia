@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyberpunk Interface</title>
+    <!-- Importando o CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <canvas id="canvas"></canvas>
+
+    <div class="container">
+      <!-- Estado Inicial -->
+      <div id="ui-inicial">
+        <h1 class="glitch" data-text="BOM DIA">BOM DIA</h1>
+        <button class="epic-btn" onclick="iniciarSistema()">INICIAR PROTOCOLO</button>
+      </div>
+
+      <!-- Estado Matrix -->
+      <div id="ui-matrix" style="display: none;">
+        <h2 class="glitch-mini">SISTEMA INVASIVO</h2>
+        <div id="countdown">03</div>
+        <p class="status-text">DESCRIPTOGRAFANDO...</p>
+      </div>
+
+      <!-- Estado Final -->
+      <div id="ui-final" style="display: none;">
+        <h1 class="final-msg">SISTEMA DOMINADO</h1>
+        <div id="secret-msg" style="display: none; color: #ff003c; margin: 20px; font-weight: bold;">
+          VOCÊ PERDEU SEU TEMPO :)
+        </div>
+        <button class="reset-btn" onclick="rebootSistema()">REINICIAR</button>
+      </div>
+    </div>
+
+    <!-- Importando o JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
